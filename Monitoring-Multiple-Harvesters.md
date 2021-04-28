@@ -21,14 +21,14 @@ on [Generating a new SSH key](https://docs.github.com/en/github/authenticating-t
 
 ## 2. Copy SSH key to all machines running a harvester
 
-Before `Chiadog` can connect to your remote harvesters, you will need to copy your public SSH key to each harvester. There are three possible scenarios:
+Before `Chiadog` can connect to your remote harvesters, you will need to copy your local machine's public SSH key to each remote harvester. There are three possible scenarios:
 - Both your local and remote machines run Linux or MacOS
 - Your local machine is Windows-based
 - Your remote harvester is Windows-based
 
 ### Linux / MacOS
 
-If both your local and remote machines run on Linux or MacOS you can use [ssh-copy-id](https://linux.die.net/man/1/ssh-copy-id) as described below. If you're running a remote harvester on Windows, make sure to follow the steps detailed in [Remote Windows Harvester](#remote-windows-harvester) before continuing the steps below.
+If both your local and remote machines run on Linux or MacOS you can use [ssh-copy-id](https://linux.die.net/man/1/ssh-copy-id) as described below. If you're running a remote harvester on Windows, make sure to follow the steps detailed in [Remote Windows Harvester](#remote-windows-harvester) **first** before continuing with the steps below.
 
 ```
 ssh-copy-id <user>@<ip_address>
@@ -91,7 +91,9 @@ $acl | Set-Acl
 
 ## 3. Test the SSH connection
 
-Once you've set up both the local and the remote(s), try to SSH into the remote machine with the key to make sure it works. You'll be also prompted to add the fingerprint which is required before proceeding.
+Once you've set up both the local and the remote(s), try to SSH into the remote machine with the key to make sure it works. You'll also be prompted to add the remote machine's fingerprint to your `known_hosts` file which is a pre-requisite to establish a connection from `chiadog`.
+
+Run this command from your local machine where you will be running `chiadog`:
 
 ```
 ssh -i "~/.ssh/id_ed25519" <user>@<ip_address>
@@ -99,7 +101,7 @@ ssh -i "~/.ssh/id_ed25519" <user>@<ip_address>
 
 ## 4. Prepare configs for each harvester
 
-1. Open `config.yaml` in your editor and enable `network_log_consumer`.
+1. On your local machine, open `config.yaml` in your editor and enable `network_log_consumer`.
     - Make sure that `file_log_consumer` is disabled (or delete that section)
     - Configure `remote_user` for your remote harvester machine
     - Configure `remote_host` for your remote harvester machine
@@ -116,7 +118,7 @@ ssh -i "~/.ssh/id_ed25519" <user>@<ip_address>
       notification from each of your harvesters.
 
 4. Adjust the `remote_file_path` for each machine.
-    - On Linux-based machines, you can use the tilde (~) to expand to the user directory. E.g. `~\.chia\mainnet\log\debug.log`
+    - On Linux-based machines, you can use the tilde (~) to expand to the user directory. E.g. `~/.chia/mainnet/log/debug.log`
     - On Windows machines, you need to specify the absolute path to the log file. E.g. `C:\Users\MY-USER\.chia\mainnet\log\debug.log`
 
 ## 5. Start a `chiadog` instance for each harvester
