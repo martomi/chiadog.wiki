@@ -38,6 +38,20 @@ Work in progress
 **What can I try**:
 Work in progress
 
+## Experiencing networking issues? Skipped 54 signage points!
+**Severity**: ⚠️ (warning)
+
+**Sentiment**: Work in progress
+
+**What does it mean**:
+Work in progress
+
+**Why does it happen**:
+Work in progress
+
+**What can I try**:
+Work in progress
+
 ## Experiencing networking issues? Harvester did not participate in any challenge for 436 seconds. It's now working again.
 **Severity**: ⚠️ (warning)
 
